@@ -1,0 +1,41 @@
+# BUILD: TEHRAN 2077
+
+| Item | Value | Date |
+|---|---|---|
+| Server build (`package-manifest.json`) | `2.50.0+op77.248` (linux-x64) | 2026-11-28 |
+| Required client build | `2.50.0+op77.248` | 2026-11-28 |
+| Devkit MCP index (`open77_build`) | `2.50.0+op77.208`, package `@open2077/mcp` 0.1.4 (remote) / 0.1.2 (npm) | 2026-11-28 |
+| Game | Cyberpunk 2077 2.5 + Phantom Liberty (`expectedGameBuild: 25000`) | |
+| Database | MariaDB, database `open77` | |
+| Host | AWS Lightsail `parastoo`, eu-north-1, `small_3_0` (2 vCPU, 2GB), static IP 13.61.241.221 | |
+
+> The server build (op77.248) is newer than the MCP index (op77.208), so a native that is new after 208 may be missing from the index. After every update, run `open77_build` and `open77_changes`.
+
+## Change log
+
+### 2026-11-28: Phase 0
+- Added `nc_core` 0.1.0 and `nc_hello` 0.1.0 under `resources/gamemodes/`, at the end of `resources.load`.
+- `open77_validate`: both have no errors and no warnings (against op77.208). `--check-config`: valid.
+- After restart: both `started generation=1`, `nc_logs` table created.
+- Config backup: `/opt/open77/server.jsonc.bak-20261128-215946`.
+- No extra mods (`requiredMods.packages` is empty).
+- Note: the old process didn't stop with SIGTERM within 90s and was killed with SIGKILL (behaviour that predates this change).
+
+### 2026-11-28: Phase 1, batch 1 (official RP core)
+- Source: `open77-resources` commit `51e226e` (MIT); details and patches in `open77-server/resources/rp/VENDOR.md`.
+- `resources/platform/`: `open77_uikit`, `open77_loot`, `open77_transactions` (`resources/system/` untouched).
+- `resources/rp/`: `rp_config`, `rp_logs`, `rp_economy`, `rp_bank`, `rp_identity`, `rp_inventory` (legacy backend), `rp_jobs`, `rp_admin`.
+- `startup.commands` in `server.jsonc`:
+  - `ensure open77_transactions` (it's auto_start false)
+  - `tunable.set open77_transactions writers rp_economy:cash+bank+soc`
+  - `tunable.set open77_transactions mint1 rp_economy sys:* money 2000000`
+- `rp_selftest` was not installed (it depends on `rp_needs`, which isn't in this batch).
+- Result after restart: all `started`, `rp_economy coordinator ready (store=sql)`, `rp_jobs 16 jobs`, `rp_bank 5 ATMs`.
+- The only `ERR` (SQL 1062 in open77_transactions) is the coordinator's deliberate boot self-test, followed by `ready`.
+- Config backup: `/opt/open77/server.jsonc.bak-20261128-221132`.
+- Loaded resources: 48 before, 59 now (watch the client Lua budget).
+
+## Mods and packages
+| Package | Size | License | Status |
+|---|---|---|---|
+| (none) | | | |

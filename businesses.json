@@ -1,0 +1,125 @@
+{
+  "_help": "برای هر بیزینس با دستور /coords داخل بازی (Night City) مختصات بگیرید و جایگزین 0.0 کنید. ورودی با مختصات صفر نادیده گرفته می‌شود. yaw جهت‌گیری است. type باید یکی از اینها باشد: convenience, clothing, barber, gundealer, clinic, ripperdoc, bar, nightclub, restaurant, cardealer, garage, office. district مثلا: Watson, Westbrook, City Center, Heywood, Pacifica, Santo Domingo, Badlands, Dogtown. قیمت‌ها به یورودلار (€$) هستند. هر تعداد ورودی از هر نوع می‌توانید اضافه کنید.",
+  "currency": "eurodollar",
+  "businesses": [
+    {
+      "id": "convenience_1",
+      "type": "convenience",
+      "label": "Neon Mart",
+      "district": "Watson",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "convenience_2",
+      "type": "convenience",
+      "label": "Night Stop",
+      "district": "Westbrook",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": true,
+      "price": 150000
+    },
+    {
+      "id": "clothing_1",
+      "type": "clothing",
+      "label": "Chrome Threads",
+      "district": "City Center",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "barber_1",
+      "type": "barber",
+      "label": "Sharp Cuts",
+      "district": "Westbrook",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "gundealer_1",
+      "type": "gundealer",
+      "label": "Iron Back Arms",
+      "district": "Watson",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "requiresLicense": true,
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "clinic_1",
+      "type": "clinic",
+      "label": "Downtown Clinic",
+      "district": "City Center",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "ripperdoc_1",
+      "type": "ripperdoc",
+      "label": "Back Alley Chrome",
+      "district": "Watson",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "bar_1",
+      "type": "bar",
+      "label": "The Rusty Chip",
+      "district": "Westbrook",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": true,
+      "price": 400000
+    },
+    {
+      "id": "nightclub_1",
+      "type": "nightclub",
+      "label": "Afterglow",
+      "district": "Westbrook",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": true,
+      "price": 900000
+    },
+    {
+      "id": "restaurant_1",
+      "type": "restaurant",
+      "label": "Noodle Bar 77",
+      "district": "Watson",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": true,
+      "price": 250000
+    },
+    {
+      "id": "cardealer_1",
+      "type": "cardealer",
+      "label": "Overdrive Motors",
+      "district": "Heywood",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "garage_1",
+      "type": "garage",
+      "label": "Central Garage",
+      "district": "City Center",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "ownable": false,
+      "price": 0
+    },
+    {
+      "id": "office_ncpd_1",
+      "type": "office",
+      "label": "NCPD Precinct",
+      "district": "City Center",
+      "coords": { "x": 0.0, "y": 0.0, "z": 0.0, "yaw": 0.0 },
+      "job": "ncpd",
+      "ownable": false,
+      "price": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# کلیدها، هویت سرور و کش پلتفرم
+.open77/
+**/.open77/
+*signing-key*.json
+identities.json
+master-identity.json
+
+# رمزها و env
+*.env
+.env*
+open77.env
+acl.jsonc
+
+# فایل واقعی سرور (رمز/لایسنس ممکن است داشته باشد). فقط template در git است.
+open77-server/server.jsonc
+
+# داده‌ی زمان اجرا و assetها
+open77-server/resources/**/data/*.jsonl
+open77-server/resources/assets/
+*.sql.gz
+node_modules/
