@@ -35,6 +35,18 @@
 - Config backup: `/opt/open77/server.jsonc.bak-20261128-221132`.
 - Loaded resources: 48 before, 59 now (watch the client Lua budget).
 
+### 2026-11-28: Shorter restarts
+- The server didn't respond to SIGTERM and systemd waited 90s every time before SIGKILL.
+- Drop-in `/etc/systemd/system/open77.service.d/stop-timeout.conf` sets `TimeoutStopSec=15`. Applied with `daemon-reload`, no restart.
+- Tested: restart takes 15–16 seconds (was 90+).
+
+### 2026-11-28: Owner access, creator fix, no NPCs
+- `acl.jsonc`: owner principal (userId `49a803a0-…`, account F95OD5DFLEV4P) with `command.*`. Backup `acl.jsonc.bak-20261128-224717`.
+- `rp_identity` patch: the ID form doesn't open over the character creator (see `rp/VENDOR.md`).
+- Client log diagnosis (`D:\Cyberpunk 2077\red4ext\logs`): the game ran at 9–15 FPS, the NPC module took 17–23 ms per frame, and the creator stuck on "REBUILDING BODY" after a successful switch (491 camera refusals).
+- At the owner's request, **all ambient NPCs are off**: `open77_traffic` and `open77_pedestrians` were removed from `resources.load` (backup `server.jsonc.bak-20261128-230039`). Load count is 59.
+- Freeroam still makes NPCs only for deathmatch bots (`world.npcs`). `rp_shops` vendors need a decision in batch 2.
+
 ## Mods and packages
 | Package | Size | License | Status |
 |---|---|---|---|

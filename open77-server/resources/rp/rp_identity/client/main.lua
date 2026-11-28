@@ -124,7 +124,29 @@ local function openRegistration()
     end)
 end
 
+-- TEHRAN 2077 patch: the ID form must not open over the character creator.
+-- Both used to open on entering the world; the form took the cursor and released it
+-- globally when it closed, leaving the creator without a mouse.
+-- The creator raises open77_creator:visibility (true/false) as a client local event.
+local creatorOpen = false
+local formWaiting = false
+local FORM_AFTER_CREATOR_MS = 2000
+
+AddEventHandler("open77_creator:visibility", function(open)
+    creatorOpen = open == true
+    if not creatorOpen and formWaiting then
+        formWaiting = false
+        SetTimeout(FORM_AFTER_CREATOR_MS, function()
+            if not creatorOpen then openRegistration() else formWaiting = true end
+        end)
+    end
+end)
+
 RegisterNetEvent("rp_identity:openRegistration", function()
+    if creatorOpen then
+        formWaiting = true
+        return
+    end
     openRegistration()
 end)
 

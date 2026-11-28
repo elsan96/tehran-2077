@@ -10,6 +10,7 @@ The `rp/` and `platform/` folders are copies of `github.com/Open2077/open77-reso
 | File | Change | Reason |
 |---|---|---|
 | `rp/rp_inventory/open77.lua` | added `players.damage.apply` | `Open77.players.heal` needs `players.damage.apply` + `players.stats.apply` (`open77_api`); without it, healing items are refused |
+| `rp/rp_identity/client/main.lua` | the ID form waits while the character creator is open (`open77_creator:visibility`) and opens 2s after it closes | for a new player both opened together; the form took the cursor and released it on close, leaving the creator mouse-less (reported 2026-11-28) |
 
 ## validate notes (op77.208)
 `open77_validate` reports these errors, which are false positives:
