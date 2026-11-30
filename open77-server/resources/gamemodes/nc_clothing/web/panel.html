@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>nc_clothing</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<!-- nc_clothing: پنل لباس‌فروشی و کمد. همه‌ی متن‌ها با textContent. -->
+<!-- اتاق پرو: دکمه‌های دوربین پایین سمت چپ؛ کشیدن بیرون پنل = چرخش، چرخ موس = زوم -->
+<div id="camBar" hidden>
+  <button type="button" data-focus="full" data-ui="cam_full"></button>
+  <button type="button" data-focus="face" data-ui="cam_face"></button>
+  <button type="button" data-focus="body" data-ui="cam_body"></button>
+  <button type="button" data-focus="legs" data-ui="cam_legs"></button>
+  <span class="sep"></span>
+  <button type="button" id="rotL" class="icon">⟲</button>
+  <button type="button" id="rotR" class="icon">⟳</button>
+  <button type="button" id="zoomIn" data-ui="zoom_in"></button>
+  <button type="button" id="zoomOut" data-ui="zoom_out"></button>
+  <div class="hint" data-ui="cam_hint"></div>
+</div>
+<section id="panel" hidden>
+  <header>
+    <h1 id="title"></h1>
+    <button id="close" class="icon" type="button">×</button>
+  </header>
+  <nav id="tabs"></nav>
+
+  <div class="body">
+    <div class="catalog">
+      <div class="tools">
+        <input id="search" type="text" autocomplete="off">
+        <button id="takeOff" type="button"></button>
+      </div>
+      <div id="status" class="muted small"></div>
+      <ul id="items" class="list"></ul>
+    </div>
+
+    <aside class="cart">
+      <h2 data-ui="preview"></h2>
+      <ul id="preview" class="list"></ul>
+      <div class="row total"><span data-ui="total"></span><span id="total" class="strong"></span></div>
+      <div class="row" id="payerRow"><label for="payer" data-ui="pay_from"></label><select id="payer"></select></div>
+      <button id="checkout" class="primary wide" type="button"></button>
+      <button id="reset" class="wide" type="button" data-ui="reset"></button>
+      <div class="muted small note" data-ui="note"></div>
+    </aside>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="confirm" hidden>
+    <div class="box">
+      <p id="confirmText"></p>
+      <button id="confirmYes" class="primary" type="button" data-ui="yes"></button>
+      <button id="confirmNo" type="button" data-ui="no"></button>
+    </div>
+  </div>
+</section>
+<script src="panel.js"></script>
+</body>
+</html>

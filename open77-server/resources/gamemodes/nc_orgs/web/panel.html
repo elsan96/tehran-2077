@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>nc_orgs</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<!-- nc_orgs: پنل بیس. همه‌ی متن‌ها با textContent نوشته می‌شوند. -->
+<section id="panel" hidden>
+  <header>
+    <div>
+      <div id="kind" class="muted"></div>
+      <h1 id="title"></h1>
+    </div>
+    <button id="close" class="icon" type="button">×</button>
+  </header>
+  <nav id="tabs"></nav>
+
+  <div id="view-summary" class="view">
+    <div class="grid">
+      <div class="label" data-ui="rank"></div><div id="rank"></div>
+      <div class="label job" data-ui="salary"></div><div id="salary" class="job"></div>
+      <div class="label job" data-ui="duty"></div>
+      <div class="job"><button id="dutyBtn" type="button"></button></div>
+      <div class="label bal" data-ui="balance"></div><div id="balance" class="bal strong"></div>
+    </div>
+    <div class="money">
+      <input id="amount" type="number" min="1" step="1" inputmode="numeric">
+      <select id="wallet"><option value="bank" data-ui="bank"></option><option value="cash" data-ui="cash"></option></select>
+      <button id="depositBtn" type="button" data-ui="deposit"></button>
+      <button id="withdrawBtn" type="button" data-ui="withdraw"></button>
+    </div>
+    <div id="withdrawNote" class="muted small" data-ui="withdraw_owner"></div>
+    <button id="stashBtn" class="primary wide" type="button" data-ui="stash"></button>
+  </div>
+
+  <div id="view-members" class="view" hidden>
+    <div id="memberCount" class="muted small"></div>
+    <ul id="members" class="list"></ul>
+    <div id="hireBox">
+      <h2 data-ui="hire_title"></h2>
+      <ul id="nearby" class="list"></ul>
+    </div>
+  </div>
+
+  <div id="view-menu" class="view" hidden>
+    <ul id="menu" class="list"></ul>
+    <div id="menuReadonly" class="muted small" data-ui="menu_readonly"></div>
+    <div id="menuAdd" class="money">
+      <input id="newLabel" type="text">
+      <input id="newPrice" type="number" min="1" step="1" inputmode="numeric">
+      <button id="addBtn" type="button" data-ui="add"></button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="confirm" hidden>
+    <div class="box">
+      <p id="confirmText"></p>
+      <button id="confirmYes" class="danger" type="button" data-ui="yes"></button>
+      <button id="confirmNo" type="button" data-ui="no"></button>
+    </div>
+  </div>
+</section>
+<script src="panel.js"></script>
+</body>
+</html>

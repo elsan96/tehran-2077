@@ -1,0 +1,103 @@
+/* nc_clothing: ظاهر پنل لباس‌فروشی (همان سبک پنل‌های nc_vehicles و nc_orgs) */
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --accent: #f472b6;
+  --accent-dark: #a3306f;
+  --text: #eef0f6;
+  --muted: #9aa1b5;
+  --panel: rgba(12, 14, 28, 0.94);
+  --row: rgba(30, 32, 56, 0.8);
+  --line: rgba(244, 114, 182, 0.4);
+  --ok: #45e08a;
+  --bad: #ff5c6c;
+}
+
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  font-family: "Vazirmatn", sans-serif; color: var(--text); font-size: 18px;
+}
+
+/* پنل سمت راست صفحه تا شخصیت وسط دیده شود */
+#panel {
+  position: absolute; top: 50%; right: 48px; transform: translateY(-50%);
+  width: 760px; height: 900px; display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.2); padding: 20px 24px; box-sizing: border-box;
+}
+[hidden] { display: none !important; }
+
+header { display: flex; justify-content: space-between; align-items: flex-start; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; }
+h2 { font-size: 18px; margin: 0 0 8px; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+.strong { font-weight: 700; }
+
+#tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; border-bottom: 1px solid var(--line); }
+#tabs button { background: none; border: none; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted); padding: 6px 10px; }
+#tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+#tabs button.closet { margin-inline-start: auto; color: var(--accent); }
+
+.body { flex: 1; display: flex; gap: 16px; min-height: 0; }
+.catalog { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.cart { width: 280px; display: flex; flex-direction: column; min-height: 0; }
+
+.tools { display: flex; gap: 8px; margin-bottom: 6px; }
+.tools input { flex: 1; }
+#status { min-height: 20px; margin-bottom: 4px; }
+
+button, input, select {
+  font-family: inherit; font-size: 16px; color: var(--text);
+  background: var(--row); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: var(--accent-dark); border-color: var(--accent); }
+button.wide { width: 100%; margin-top: 10px; padding: 11px; font-size: 18px; }
+button.icon { font-size: 26px; line-height: 1; padding: 2px 12px; }
+button.mini { padding: 2px 8px; font-size: 14px; }
+input { min-width: 0; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; margin-bottom: 5px; background: var(--row); border-radius: 6px; }
+.list .grow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .tag { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.list .tag.on { color: var(--ok); }
+.list li.pick { cursor: pointer; }
+.list li.pick:hover { outline: 1px solid var(--line); }
+.list li.selected { outline: 1px solid var(--accent); background: rgba(163, 48, 111, 0.35); }
+#items { flex: 1; overflow-y: auto; }
+#preview { overflow-y: auto; max-height: 420px; }
+#preview .cat { font-size: 13px; color: var(--muted); display: block; }
+#preview .grow { white-space: normal; }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.row select { flex: 1; }
+.total { border-top: 1px solid var(--line); padding-top: 10px; }
+.note { margin-top: 10px; }
+
+#toast {
+  margin-top: 12px; padding: 8px 12px; border-radius: 6px; background: var(--row);
+  border-right: 4px solid var(--ok);
+}
+#toast.bad { border-right-color: var(--bad); }
+#toast[hidden] { display: none; }
+
+#confirm { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+#confirm[hidden] { display: none; }
+#confirm .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; text-align: center; }
+#confirm .box button { margin: 0 6px; }
+
+/* اتاق پرو */
+#camBar {
+  position: absolute; left: 48px; bottom: 48px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  max-width: 900px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+}
+#camBar button.active { background: var(--accent-dark); border-color: var(--accent); }
+#camBar .sep { width: 12px; }
+#camBar .hint { width: 100%; font-size: 14px; color: var(--muted); }
+body.dragging { cursor: grabbing; }

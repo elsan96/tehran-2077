@@ -1003,6 +1003,15 @@ RegisterCommand("spectate", function(source, args)
     report(source, actSpectate(source, target))
 end, true)
 
+-- TEHRAN 2077 patch: /tp <id> = the panel's "Teleport to" (ACL command.tp).
+RegisterCommand("tp", function(source, args)
+    if source == 0 then return print("[rp_admin] tp needs a body: run it from the game") end
+    if args[1] == nil then return say(source, "Usage: /tp <playerId>") end
+    local target = resolveTarget(source, args[1])
+    if not target then return end
+    report(source, actTeleport(source, target, "goto"))
+end, true)
+
 RegisterCommand("tickets", function(source, args)
     local sub = args[1] and args[1]:lower() or nil
     if sub == nil or sub == "list" then
@@ -1054,6 +1063,7 @@ local SUGGESTIONS = {
     { command = "/warn", help = "Admin: warn a player", parameters = { { name = "playerId", help = "session id" }, { name = "text", help = "the warning" } } },
     { command = "/freeze", help = "Admin: freeze / thaw a player", parameters = { { name = "playerId", help = "session id" } } },
     { command = "/spectate", help = "Admin: watch a player; alone to stop", parameters = { { name = "playerId", help = "session id" } } },
+    { command = "/tp", help = "Admin: teleport beside a player", parameters = { { name = "playerId", help = "session id" } } },
     { command = "/report", help = "Report a problem or a player to the admins", parameters = { { name = "text", help = "what happened" } } },
     { command = "/tickets", help = "Admin: open reports; prendre <id> / fermer <id> <answer>" },
 }

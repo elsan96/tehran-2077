@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<title>nc_chat</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<!-- nc_chat: صفحه‌ی چت. هر پیام جهت خودش را پیدا می‌کند (dir="auto")، متن قابل انتخاب است. -->
+<section id="chat" class="closed">
+  <header id="head">
+    <span class="slash">//</span>
+    <span id="title"></span>
+    <span id="channel"></span>
+    <span class="grow"></span>
+    <span id="count">0</span>
+  </header>
+  <div id="messages"></div>
+  <div id="suggestions"></div>
+  <div id="composer">
+    <span class="prompt">&gt;</span>
+    <input id="input" type="text" dir="auto" autocomplete="off" spellcheck="false">
+    <span id="length">0/256</span>
+  </div>
+  <footer id="hints"></footer>
+  <div id="toast"></div>
+</section>
+<script src="chat.js"></script>
+</body>
+</html>

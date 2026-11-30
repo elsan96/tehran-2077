@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>nc_vehicles</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<!-- nc_vehicles: پنل کاردیلر و گاراژ. همه‌ی متن‌ها با textContent. -->
+<section id="panel" hidden>
+  <header>
+    <h1 id="title"></h1>
+    <button id="close" class="icon" type="button">×</button>
+  </header>
+
+  <div id="view-dealer" class="view" hidden>
+    <ul id="catalog" class="list"></ul>
+    <div class="footer">
+      <label for="target" data-ui="for"></label><select id="target"></select>
+      <label for="payer" data-ui="pay_from"></label><select id="payer"></select>
+    </div>
+    <button id="buyBtn" class="primary wide" type="button" data-ui="buy"></button>
+  </div>
+
+  <div id="view-garage" class="view" hidden>
+    <ul id="vehicles" class="list"></ul>
+    <div class="muted small" data-ui="store_hint"></div>
+    <button id="storeBtn" class="primary wide" type="button" data-ui="store"></button>
+  </div>
+
+  <div id="view-org" class="view" hidden>
+    <ul id="orgVehicles" class="list"></ul>
+    <div id="designBox">
+      <h2 data-ui="design"></h2>
+      <div class="muted small" data-ui="design_hint"></div>
+      <ul id="designable" class="list"></ul>
+    </div>
+    <button id="orgStoreBtn" class="primary wide" type="button" data-ui="store"></button>
+  </div>
+
+  <div id="view-design" class="view" hidden>
+    <div class="footer">
+      <label data-ui="primary"></label><input id="dPrimary" type="color">
+      <label data-ui="secondary"></label><input id="dSecondary" type="color">
+      <label data-ui="livery"></label><select id="dProfile"></select>
+      <label data-ui="neon"></label>
+      <div class="money"><label><input id="dNeonOn" type="checkbox"> <span data-ui="neon_on"></span></label><input id="dNeonColor" type="color"></div>
+      <label data-ui="tint"></label><select id="dTint"></select>
+      <label data-ui="plate_text"></label><input id="dPlate" type="text" maxlength="10" dir="ltr">
+    </div>
+    <div class="muted small" data-ui="pack_note"></div>
+    <button id="dSave" class="primary wide" type="button" data-ui="save_design"></button>
+    <button id="dBack" class="wide" type="button" data-ui="back"></button>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="confirm" hidden>
+    <div class="box">
+      <p id="confirmText"></p>
+      <button id="confirmYes" class="primary" type="button" data-ui="yes"></button>
+      <button id="confirmNo" type="button" data-ui="no"></button>
+    </div>
+  </div>
+</section>
+<script src="panel.js"></script>
+</body>
+</html>
