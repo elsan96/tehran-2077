@@ -2,8 +2,8 @@
 
 | Item | Value | Date |
 |---|---|---|
-| Server build (`package-manifest.json`) | `2.50.0+op77.248` (linux-x64) | 2026-11-28 |
-| Required client build | `2.50.0+op77.248` | 2026-11-28 |
+| Server build (`package-manifest.json`) | `2.51.0+op77.276` (linux-x64) | 2026-12-13 |
+| Required client build | `2.51.0+op77.275` | 2026-12-13 |
 | Devkit MCP index (`open77_build`) | `2.50.0+op77.208`, package `@open2077/mcp` 0.1.4 (remote) / 0.1.2 (npm) | 2026-11-28 |
 | Game | Cyberpunk 2077 2.5 + Phantom Liberty (`expectedGameBuild: 25000`) | |
 | Database | MariaDB, database `open77` | |
@@ -46,6 +46,17 @@
 - Client log diagnosis (`D:\Cyberpunk 2077\red4ext\logs`): the game ran at 9–15 FPS, the NPC module took 17–23 ms per frame, and the creator stuck on "REBUILDING BODY" after a successful switch (491 camera refusals).
 - At the owner's request, **all ambient NPCs are off**: `open77_traffic` and `open77_pedestrians` were removed from `resources.load` (backup `server.jsonc.bak-20261128-230039`). Load count is 59.
 - Freeroam still makes NPCs only for deathmatch bots (`world.npcs`). `rp_shops` vendors need a decision in batch 2.
+
+### 2026-12-13: Server update to op77.276
+- Symptom: client (launcher runtime 0.0.1, protocol 1.52) stopped at "Loading Night City" with `pristine_load_failed`. The server logs showed no error; the client closed the connection about 3s after the character restore.
+- Cause: the server was still on op77.248. The README says a newer client cannot join an older, incompatible server.
+- Update: official linux-x64 archive from open2077.net/host (released Dec 10), SHA-256 verified. Stop, then rsync without `--delete`.
+- Backups: `/opt/open77-backup-20261213-095345.tar.gz` (all files) and `/opt/open77-db-20261213-095345.sql`. Old .NET runtime files were moved to `/opt/open77-oldruntime-20261213-095345/`.
+- Kept untouched: server.jsonc, acl.jsonc, tunables.json, `.open77/`, banner and icon, all custom resources, and our `resources/gamemodes/freeroam/open77.lua` (without the `open77_cyberware_lab` dependency).
+- New system resources `open77_preflight` and `open77_ragdoll` are not in `resources.load`.
+- After start: 57/58 resources started (`open77_scenes` didn't start, same as before). The only ERR is the known open77_transactions 1062 self-test. Registered with the master.
+- Rollback: stop, restore `/opt/open77` from the tar, start.
+- TODO: run `open77_build` and `open77_changes` against the new build.
 
 ## Mods and packages
 | Package | Size | License | Status |
