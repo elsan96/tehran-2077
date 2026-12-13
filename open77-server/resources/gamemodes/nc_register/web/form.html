@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>nc_register</title>
+<link rel="stylesheet" href="form.css">
+</head>
+<body>
+<!-- nc_register: فرم ثبت‌نام شهروندی. همه‌ی متن‌ها از locales و با textContent. -->
+<section id="card" hidden>
+  <header>
+    <div class="tag">NCID</div>
+    <h1 data-ui="title"></h1>
+    <p class="muted" data-ui="subtitle"></p>
+  </header>
+
+  <form id="form" autocomplete="off" novalidate>
+    <div class="row two">
+      <label class="field" id="f_firstName">
+        <span data-ui="first_name"></span>
+        <input id="firstName" type="text">
+        <small class="err"></small>
+      </label>
+      <label class="field" id="f_lastName">
+        <span><span data-ui="last_name"></span> <em class="muted" data-ui="optional"></em></span>
+        <input id="lastName" type="text">
+        <small class="err"></small>
+      </label>
+    </div>
+
+    <div class="field" id="f_birth">
+      <span data-ui="birth"></span>
+      <div class="row three">
+        <select id="day"></select>
+        <select id="month"></select>
+        <select id="year"></select>
+      </div>
+      <small class="hint" id="ageNow"></small>
+      <small class="err"></small>
+    </div>
+
+    <div class="field" id="f_sex">
+      <span data-ui="sex"></span>
+      <div id="sexAuto" class="muted"></div>
+      <div id="sexPick" class="chips" hidden></div>
+      <small class="err"></small>
+    </div>
+
+    <div class="field" id="f_origin">
+      <span data-ui="life_path"></span>
+      <div id="paths" class="paths"></div>
+      <small class="err"></small>
+    </div>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <footer>
+      <button type="button" id="later" class="ghost" data-ui="later"></button>
+      <button type="submit" id="submit" data-ui="submit"></button>
+    </footer>
+  </form>
+</section>
+<script src="form.js"></script>
+</body>
+</html>

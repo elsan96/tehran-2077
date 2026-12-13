@@ -20,6 +20,7 @@ local ORIGINS = {
     corpo = "Corpo",
     nomad = "Nomad",
     offworld = "Off-world",
+    streetkid = "Street Kid", -- TEHRAN 2077: life path like the offline game (nc_register)
 }
 
 -- /civil field spellings -> SQL column (the whitelist that keeps the UPDATE injection-free).
@@ -80,7 +81,9 @@ local function trim(s)
     return (s:gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
+-- TEHRAN 2077: the last name is optional (stored as "").
 local function fullNameOf(record)
+    if type(record.lastName) ~= "string" or record.lastName == "" then return record.firstName end
     return record.firstName .. " " .. record.lastName
 end
 
@@ -179,8 +182,15 @@ local function validEnum(raw, allowed, what)
     return nil, ("%s must be one of %s"):format(what, table.concat(keys, ", "))
 end
 
+-- TEHRAN 2077: an empty last name is allowed and stored as "".
+local function validLastName(raw)
+    if raw == nil or (type(raw) == "string" and trim(raw) == "") then return "" end
+    return validName(raw)
+end
+
 local function validateField(column, value)
-    if column == "first_name" or column == "last_name" then return validName(value) end
+    if column == "first_name" then return validName(value) end
+    if column == "last_name" then return validLastName(value) end
     if column == "birth" then return validBirth(value) end
     if column == "sex" then return validEnum(value, SEXES, "sex") end
     if column == "origin" then return validEnum(value, ORIGINS, "origin") end
@@ -480,7 +490,7 @@ RegisterNetEvent("rp_identity:register", function(form)
     end
 
     local firstName, e1 = validName(form.firstName)
-    local lastName, e2 = validName(form.lastName)
+    local lastName, e2 = validLastName(form.lastName)
     local birth, e3 = validBirth(form.birth)
     local sex, e4 = validEnum(form.sex, SEXES, "sex")
     local origin, e5 = validEnum(form.origin, ORIGINS, "origin")
@@ -491,6 +501,14 @@ RegisterNetEvent("rp_identity:register", function(form)
     if not sex then problems[#problems + 1] = e4 end
     if not origin then problems[#problems + 1] = e5 end
     if #problems > 0 then
+        -- TEHRAN 2077: the field codes go to the form too, so nc_register can show them in Persian.
+        local fields = {}
+        if not firstName then fields[#fields + 1] = "firstName" end
+        if not lastName then fields[#fields + 1] = "lastName" end
+        if not birth then fields[#fields + 1] = "birth" end
+        if not sex then fields[#fields + 1] = "sex" end
+        if not origin then fields[#fields + 1] = "origin" end
+        TriggerClientEvent("rp_identity:formRefusedFields", playerId, fields)
         warn(playerId, "NCID refused the form - " .. table.concat(problems, "; ") .. ". Try again.")
         beginPending(playerId)
         openRegistration(playerId, "retry")
@@ -542,6 +560,7 @@ RegisterNetEvent("rp_identity:register", function(form)
     end
     record.id = id
     if not Open77.players.name(playerId) then return end -- left during the write; the row stays
+    TriggerClientEvent("rp_identity:registered", playerId, id) -- TEHRAN 2077: closes nc_register
     citizens[playerId] = record
     pending[playerId] = nil
     pushNameplate(playerId, record)

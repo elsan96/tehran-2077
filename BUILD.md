@@ -128,6 +128,12 @@
 - Local changes since commit `8c047c7` (nc_creator_undress, nc_outfit, BUILD.md) are **not committed**.
 - Still pending: in-game tests of RP batch 1, installing batch 2, a domain for HTTPS, the owner's IP for SSH, Warden login (the `96ellsan@gmail.com` username was rejected).
 
+### 2026-12-13: Phase 2: offline-style character creator and Persian registration
+- Owner: character creation must be like offline (the game's own creator in its separate main-menu scene), the registration form in Persian, last name optional, Gregorian birth date.
+- Cause of the in-world creator: `freeroam/server/creator.lua` calls `exports.open77_appearance:setCreationMode("runtime")` at boot (log: `[open77_appearance] character creation: runtime`). The platform default is `vanilla` (native main-menu creator for a player with no saved character).
+- Repo: `rp_identity` 1.0.1 patched (see `rp/VENDOR.md`), new `nc_register` 0.1.0 (Persian WebUI form).
+- Server changes and test results: see the deploy entry below.
+
 ## Mods and packages
 | Package | Size | License | Status |
 |---|---|---|---|

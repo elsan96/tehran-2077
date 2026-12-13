@@ -97,7 +97,38 @@ local FORM = {
     timeoutMs = 120000,
 }
 
+-- TEHRAN 2077 patch: the registration form is nc_register's Persian WebUI.
+-- This client only hands the form over (local events) and forwards the answers to the
+-- server unchanged; the server still validates everything. Set to false for the old form.
+local EXTERNAL_FORM = true
+
+if EXTERNAL_FORM then
+    AddEventHandler("nc_register:submit", function(v)
+        if type(v) ~= "table" then return end
+        TriggerServerEvent("rp_identity:register", {
+            firstName = v.firstName,
+            lastName = v.lastName,
+            birth = v.birth,
+            sex = v.sex,
+            origin = v.origin,
+        })
+    end)
+    AddEventHandler("nc_register:closed", function(outcome)
+        TriggerServerEvent("rp_identity:formClosed", tostring(outcome))
+    end)
+    RegisterNetEvent("rp_identity:formRefusedFields", function(fields)
+        TriggerEvent("nc_register:refused", type(fields) == "table" and fields or {})
+    end)
+    RegisterNetEvent("rp_identity:registered", function(id)
+        TriggerEvent("nc_register:done", tonumber(id) or 0)
+    end)
+end
+
 local function openRegistration()
+    if EXTERNAL_FORM then
+        TriggerEvent("nc_register:open")
+        return
+    end
     if formOpen then return end
     formOpen = true
     CreateThread(function()

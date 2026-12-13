@@ -1,5 +1,5 @@
 resource "rp_identity"
-version "1.0.0"
+version "1.0.1"
 auto_start true
 
 -- open77_uikit          the registration form (client export `input`)
@@ -13,6 +13,7 @@ permissions {
     "database.access", -- Open77.database.* / MySQL (server): the citizen table
     "network.events",  -- RegisterNetEvent, TriggerClientEvent, TriggerServerEvent, notifications
     "ui.nameplates",   -- Open77.nameplates.set / remove (client): the RP name over the body
+    "local.events",    -- TEHRAN 2077: hands the form to nc_register (client-local events)
 }
 
 server_script "server/main.lua"
