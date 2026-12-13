@@ -132,7 +132,10 @@
 - Owner: character creation must be like offline (the game's own creator in its separate main-menu scene), the registration form in Persian, last name optional, Gregorian birth date.
 - Cause of the in-world creator: `freeroam/server/creator.lua` calls `exports.open77_appearance:setCreationMode("runtime")` at boot (log: `[open77_appearance] character creation: runtime`). The platform default is `vanilla` (native main-menu creator for a player with no saved character).
 - Repo: `rp_identity` 1.0.1 patched (see `rp/VENDOR.md`), new `nc_register` 0.1.0 (Persian WebUI form).
-- Server changes and test results: see the deploy entry below.
+- Deploy 13:03-13:06 UTC: `freeroam/server/creator.lua` now calls `setCreationMode("vanilla")` (log `character creation: vanilla`); `open77_creator` stays loaded (freeroam depends on it) and only opens in runtime mode or with `/creator`. Owner's test character (user 8c5a952d, made 09:20 in the runtime creator) deleted: 1 row in `open77_characters`, 1 in `open77_character_bodies`. "ell san" (49a803a0) untouched. Backups `/opt/open77/backups/20261213-phase2/` (old files + `db_character_tables.sql`). That restart ran with the owner online.
+- Owner test: the native creator opened; the new character had no clothes.
+- 14:03 UTC: `acl.jsonc` gives user 8c5a952d ("E", the owner's current account) role owner with `command.*` + `command.rpadmin` (backup `acl.jsonc.bak-20261213-140254`). No ACL reload command; restarted with 0 players (`ACL loaded (3 principal(s))`).
+- 14:06 UTC: installed `rp_identity` 1.0.1 (repo version, replacing an interim in-place Persian patch), `nc_register` 0.1.0 (after `rp_identity` in `resources.load`), `nc_outfit` 0.2.0 (server only, white tee + plain pants on first entry, once per identity via kvp; `Items.TShirt_01_basic_01`, `Items.Pants_01_basic_01`, colour not confirmed, catalogue flags=7 = both bodies). Backups `/opt/open77/backups/20261213-phase2b/`. `--check-config` valid; `open77_validate` not run (no devkit/Node on the server or PC). Restarted with 0 players: all three `started`, no ERR/WRN from them (only the known `open77_transactions` SQL 1062). **Not tested in game yet.**
 
 ## Mods and packages
 | Package | Size | License | Status |
