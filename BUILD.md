@@ -49,7 +49,8 @@
 
 ### 2026-12-13: Server update to op77.276
 - Symptom: client (launcher runtime 0.0.1, protocol 1.52) stopped at "Loading Night City" with `pristine_load_failed`. The server logs showed no error; the client closed the connection about 3s after the character restore.
-- Cause: the server was still on op77.248. The README says a newer client cannot join an older, incompatible server.
+- Real cause (found after the update): Phantom Liberty isn't installed on the owner's PC (no `archive\pc\ep1`). The template save `NCMP-Template-M` needs `EP1`, so the game drops back to the main menu (`shell remounted with a load still in flight`). The server side was fine the whole time.
+- The server update was still needed because it was behind the client (the README says a newer client can't join an older server).
 - Update: official linux-x64 archive from open2077.net/host (released Dec 10), SHA-256 verified. Stop, then rsync without `--delete`.
 - Backups: `/opt/open77-backup-20261213-095345.tar.gz` (all files) and `/opt/open77-db-20261213-095345.sql`. Old .NET runtime files were moved to `/opt/open77-oldruntime-20261213-095345/`.
 - Kept untouched: server.jsonc, acl.jsonc, tunables.json, `.open77/`, banner and icon, all custom resources, and our `resources/gamemodes/freeroam/open77.lua` (without the `open77_cyberware_lab` dependency).
