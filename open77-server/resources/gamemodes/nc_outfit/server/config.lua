@@ -11,7 +11,7 @@ OutfitConfig = {
     OutfitSlot = "outfit",
 
     -- چند ثانیه بعد از ورود به شهر لباس پوشانده شود (تا بدن و equipment آماده باشند)
-    DelaySeconds = 8,
+    DelaySeconds = 20,   -- بدن باید اول کامل آماده شود (player_reset)؛ لباس روی بدن نیمه‌آماده درست نمی‌نشیند
     -- اگر snapshot یا set رد شد، چند بار و با چه فاصله‌ای دوباره امتحان شود
     Retry = { count = 3, delaySeconds = 10 },
 
