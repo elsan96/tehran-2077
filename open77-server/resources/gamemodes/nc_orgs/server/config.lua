@@ -35,6 +35,9 @@ NcOrgsConfig = {
         actionReach = 8.0,     -- هر کار داخل پنل دوباره با این فاصله چک می‌شود
     },
 
+    -- کدام نوع سازمان بیسش روی نقشه‌ی همه آیکون می‌گیرد (گنگ نه، تا بیسش مخفی بماند)
+    MapPinKinds = { business = true, gang = false },
+
     -- انبار هر سازمان در rp_inventory با شناسه‌ی <prefix>:<orgId>
     Stash = {
         prefix = "org",

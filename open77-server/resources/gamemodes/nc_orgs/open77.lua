@@ -1,13 +1,14 @@
 -- nc_orgs: بیزینس‌ها و گنگ‌ها (سازمان، اعضا، رتبه، حساب، duty، حقوق، بیس، انبار، منو و پنل باس).
 resource "nc_orgs"
-version "0.2.0"
+version "0.3.0"
 auto_start true
 
 -- کمترین دسترسی لازم:
 --   database.access -> جدول‌های nc_orgs، nc_org_members، nc_org_menu
 --   network.events  -> پنل و نقطه‌های بیس (سرور <-> کلاینت)
 --   local.events    -> open77:pauseKey (بستن پنل با Escape)
-permissions { "database.access", "network.events", "local.events" }
+--   ui.vanilla.map  -> آیکون بیس بیزینس‌ها روی نقشه‌ی خود بازی (کلاینت)
+permissions { "database.access", "network.events", "local.events", "ui.vanilla.map" }
 
 -- نقطه‌ی بیس روی کلاینت (نیمه‌ی کلاینت دارد، پس وابستگی مجاز است)
 dependency "open77_worldui >=0.1.0"

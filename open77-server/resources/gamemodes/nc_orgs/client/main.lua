@@ -80,6 +80,67 @@ RegisterNetEvent("nc_orgs:bases", function(list)
 end)
 
 ---------------------------------------------------------------------------
+-- آیکون بیس بیزینس‌ها روی نقشه (برای همه)
+---------------------------------------------------------------------------
+
+local pins = {}        -- [orgId] = { blip, x, y, z, label }
+local pinList = {}     -- آخرین لیست از سرور: [orgId] = { org, kind, label, x, y, z }
+
+local function createPin(entry)
+    local m = Cfg.MapPin
+    local options = {
+        position = { x = entry.x, y = entry.y, z = entry.z },
+        sprite = m.sprite[entry.kind] or "default",
+        title = entry.label,
+        description = m.description[entry.kind] or "",
+        active = true,
+        visibleThroughWalls = false,
+    }
+    local range = m.range[entry.kind]
+    if range and range > 0 then options.range = range end
+    local blip, reason
+    for _ = 1, m.retry.count do
+        blip, reason = Open77.blips.create(options)
+        if blip then return blip end
+        if reason ~= "blips_backend_unavailable" then break end
+        Wait(m.retry.delayMs)
+    end
+    print("[nc_orgs] map pin not created: " .. tostring(reason))
+    return nil
+end
+
+local function removePin(orgId)
+    local pin = pins[orgId]
+    if pin and pin.blip then Open77.blips.remove(pin.blip) end
+    pins[orgId] = nil
+end
+
+-- همگام‌سازی: حذف قدیمی/جابه‌جاشده، ساخت جدید یا پاک‌شده
+local function syncPins()
+    for orgId, pin in pairs(pins) do
+        local e = pinList[orgId]
+        if not e or e.x ~= pin.x or e.y ~= pin.y or e.z ~= pin.z or e.label ~= pin.label then removePin(orgId) end
+    end
+    for orgId, e in pairs(pinList) do
+        local pin = pins[orgId]
+        if not pin or Open77.blips.get(pin.blip) == nil then
+            local blip = createPin(e)
+            if blip then pins[orgId] = { blip = blip, x = e.x, y = e.y, z = e.z, label = e.label } end
+        end
+    end
+end
+
+RegisterNetEvent("nc_orgs:mapPins", function(list)
+    if type(list) ~= "table" or not Cfg.MapPin.enabled then return end
+    local keep = {}
+    for _, e in ipairs(list) do
+        if type(e) == "table" and type(e.org) == "string" and Cfg.MapPin.kinds[e.kind] then keep[e.org] = e end
+    end
+    pinList = keep
+    CreateThread(syncPins)
+end)
+
+---------------------------------------------------------------------------
 -- پنل
 ---------------------------------------------------------------------------
 
@@ -150,6 +211,15 @@ AddEventHandler("onClientResourceStart", function(name)
         end)
     end
     TriggerServerEvent("nc_orgs:clientReady")
+    -- بلیپ‌هایی که با لود شدن دنیا پاک می‌شوند دوباره ساخته شوند
+    if Cfg.MapPin.enabled then
+        CreateThread(function()
+            while true do
+                Wait(Cfg.MapPin.checkEveryMs)
+                syncPins()
+            end
+        end)
+    end
 end)
 
 AddEventHandler("onClientResourceStop", function(name)

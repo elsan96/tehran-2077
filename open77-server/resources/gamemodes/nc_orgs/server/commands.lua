@@ -166,6 +166,7 @@ function admin.delete(source, args)
     if not ok then return tell(source, T("store_error", err)) end
     O.orgs[org.id] = nil
     O.menus[org.id] = nil
+    O.pushMapPins(-1)
     for pid, p in pairs(O.players) do
         if p[org.kind] and p[org.kind].org == org.id then
             O.applyMembership(pid, org.kind, nil, nil)

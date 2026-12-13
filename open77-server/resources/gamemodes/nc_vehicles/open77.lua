@@ -1,6 +1,6 @@
 -- nc_vehicles: مالکیت ماشین، کاردیلر، گاراژ عمومی و گاراژ سازمان با طراحی (D1، D2). impound در D3.
 resource "nc_vehicles"
-version "0.2.0"
+version "0.3.0"
 auto_start true
 
 -- کمترین دسترسی لازم:

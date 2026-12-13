@@ -6,9 +6,12 @@ NcVehClient = {
         maxDistance = 80.0,
         style = "interaction",
         key = "E",
-        color = { dealer = "#FCEE0A", garage = "#22D8E2", orggarage = "#A78BFA" },
-        label = { dealer = "Car dealer", garage = "Public garage", orggarage = "Org garage" },
-        description = { dealer = "Buy a vehicle", garage = "Your vehicles", orggarage = "Organisation vehicles" },
+        color = { dealer = "#FCEE0A", garage = "#22D8E2", orggarage = "#A78BFA", park = "#A78BFA" },
+        label = { dealer = "Car dealer", garage = "Public garage", orggarage = "Org garage", park = "Park vehicle" },
+        description = { dealer = "Buy a vehicle", garage = "Your vehicles", orggarage = "Organisation vehicles", park = "Store the org vehicle here" },
+        -- نقطه‌ی پارک روی جای خروج ماشین سازمان؛ بزرگ‌تر تا از پشت فرمان هم برسد
+        radiusByKind = { park = 3.0 },
+        promptDistanceByKind = { park = 6.0 },
     },
     -- بلیپ روی نقشه‌ی خود بازی برای هر نقطه (Open77.blips). enabled = false خاموشش می‌کند.
     -- عنوان و توضیح همان label و description بالاست. range: متر، 0 یعنی همیشه.

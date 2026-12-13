@@ -26,7 +26,28 @@ function O.pushBases(playerId)
     TriggerClientEvent("nc_orgs:bases", playerId, list)
 end
 
+-- آیکون نقشه: بیس همه‌ی سازمان‌ها برای همه‌ی بازیکن‌ها (کلاینت بر اساس config فیلتر می‌کند)
+function O.mapPins()
+    local list = {}
+    for id, org in pairs(O.orgs) do
+        if org.base and C.MapPinKinds[org.kind] then
+            list[#list + 1] = { org = id, kind = org.kind, label = org.label, x = org.base.x, y = org.base.y, z = org.base.z }
+        end
+    end
+    return list
+end
+
+function O.pushMapPins(target)
+    local list = O.mapPins()
+    if target == -1 then
+        for _, pid in ipairs(Open77.players.all()) do TriggerClientEvent("nc_orgs:mapPins", pid, list) end
+    else
+        TriggerClientEvent("nc_orgs:mapPins", target, list)
+    end
+end
+
 function O.pushBasesForOrg(orgId)
+    O.pushMapPins(-1)
     for pid, p in pairs(O.players) do
         for kind in pairs(C.Kinds) do
             if p[kind] and p[kind].org == orgId then O.pushBases(pid) break end
@@ -37,6 +58,7 @@ end
 RegisterNetEvent("nc_orgs:clientReady", function()
     local pid = O.toPlayerId(source)
     if pid and O.players[pid] then O.pushBases(pid) end
+    if pid and O.storeReady then O.pushMapPins(pid) end
 end)
 
 ---------------------------------------------------------------------------

@@ -28,6 +28,7 @@ local function loadPlayer(playerId)
     O.players[playerId] = p
     if p.business or p.gang then S.setName(subject, p.name) end
     O.pushBases(playerId)
+    O.pushMapPins(playerId)
     print(("[nc_orgs] player %d loaded business=%s gang=%s"):format(playerId,
         p.business and p.business.org or "-", p.gang and p.gang.org or "-"))
 end

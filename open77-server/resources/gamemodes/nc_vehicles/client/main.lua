@@ -49,14 +49,21 @@ local function createPoi(p)
     local eventName = "nc_vehicles:prompt:" .. p.id
     if not handlers[p.id] then
         handlers[p.id] = true
-        AddEventHandler(eventName, function() TriggerServerEvent("nc_vehicles:open", p.id) end)
+        -- نقطه‌ی پارک: E مستقیم پارک می‌کند (بدون پنل)؛ بقیه پنل را باز می‌کنند
+        if p.kind == "park" then
+            AddEventHandler(eventName, function() TriggerServerEvent("nc_vehicles:park", p.point) end)
+        else
+            AddEventHandler(eventName, function() TriggerServerEvent("nc_vehicles:open", p.id) end)
+        end
     end
     local result, reason = call("open77_worldui", "create", {
         id = "nc_veh_" .. p.id,
         position = { x = p.x, y = p.y, z = p.z },
-        radius = c.radius, style = c.style, maxDistance = c.maxDistance,
+        radius = (c.radiusByKind and c.radiusByKind[p.kind]) or c.radius,
+        style = c.style, maxDistance = c.maxDistance,
         label = c.label[p.kind], description = c.description[p.kind],
-        key = c.key, color = c.color[p.kind], promptDistance = c.promptDistance,
+        key = c.key, color = c.color[p.kind],
+        promptDistance = (c.promptDistanceByKind and c.promptDistanceByKind[p.kind]) or c.promptDistance,
         event = eventName,
     })
     if not result or not result.ok then

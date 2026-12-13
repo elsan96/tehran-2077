@@ -23,6 +23,7 @@ NcVehLocales.en = {
     spawn_no_point = "This garage has no spawn spot yet.",
     taken_out = "%s (%s) is out.",
     store_none = "None of your vehicles is near this garage.",
+    park_none = "No organisation vehicle of yours is on this parking spot.",
     store_occupied = "Everyone must get out first.",
     stored = "%s (%s) stored.",
     impounded_notice = "Vehicle %s (%s) was moved to the police lot.",

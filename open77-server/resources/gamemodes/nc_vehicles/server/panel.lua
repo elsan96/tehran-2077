@@ -401,3 +401,91 @@ RegisterNetEvent("nc_vehicles:action", function(payload)
         send(pid, text, ok)
     end)
 end)
+
+---------------------------------------------------------------------------
+-- پارک با E روی جای خروج گاراژ سازمان (بدون پنل)
+---------------------------------------------------------------------------
+
+local parking = {}   -- [plate] = true (جلوی دو بار زدن E هم‌زمان)
+
+local function distance(a, b)
+    local dx, dy, dz = a.x - b.x, a.y - b.y, a.z - b.z
+    return math.sqrt(dx * dx + dy * dy + dz * dz)
+end
+
+-- ماشین سازمان روی جای خروج: اول ماشینی که بازیکن تویش نشسته، بعد نزدیک‌ترین
+local function parkCandidate(pid, point, org)
+    local spot, reach = point.spawn, C.Reach.park
+    local function usable(plate)
+        local veh = plate and V.vehicles[plate]
+        return veh and veh.ownerKind == "org" and veh.ownerId == org.id and org.rank >= (veh.minRank or 0) and veh or nil
+    end
+    local seat = Open77.vehicles.getPlayerSeat(pid)
+    if type(seat) == "table" and seat.vehicleId ~= nil then
+        local id = math.tointeger(tonumber(seat.vehicleId))
+        local veh = id and usable(V.byId[id])
+        local car = veh and Open77.vehicles.get(id)
+        if car and car.position and distance(car.position, spot) <= reach then return veh, id end
+    end
+    local best, bestId, bestMetres
+    for plate, id in pairs(V.out) do
+        local veh = usable(plate)
+        local car = veh and Open77.vehicles.get(id)
+        if car and car.position then
+            local metres = distance(car.position, spot)
+            if metres <= reach and (not bestMetres or metres < bestMetres) then best, bestId, bestMetres = veh, id, metres end
+        end
+    end
+    return best, bestId
+end
+
+-- همه پیاده شوند و تا خالی شدن ماشین صبر شود
+local function emptyVehicle(id)
+    local car = Open77.vehicles.get(id)
+    if not car then return nil end
+    if not car.occupants or next(car.occupants) == nil then return car end
+    for _, o in pairs(car.occupants) do
+        local who = math.tointeger(tonumber(type(o) == "table" and o.playerId or o))
+        if who then pcall(Open77.vehicles.forcePlayerOutOfVehicle, who, id) end
+    end
+    local waited = 0
+    while waited < C.Park.ejectWaitMs do
+        Wait(C.Park.pollMs)
+        waited = waited + C.Park.pollMs
+        car = Open77.vehicles.get(id)
+        if not car then return nil end
+        if not car.occupants or next(car.occupants) == nil then
+            Wait(C.Park.settleMs)
+            return Open77.vehicles.get(id)
+        end
+    end
+    return car
+end
+
+RegisterNetEvent("nc_vehicles:park", function(pointId)
+    local pid = V.toPlayerId(source)
+    if not pid or not V.ready then return end
+    CreateThread(function()
+        if not V.allowed(pid, "park") then return NcVehTell(pid, T("rate_limited")) end
+        local point = type(pointId) == "string" and V.points[pointId]
+        if not point or point.kind ~= "orggarage" or not point.spawn then return end
+        local org = memberOf(pid, point)
+        if not org then return NcVehTell(pid, T("not_member")) end
+        local metres = Open77.players.distance(pid, point.spawn)
+        if not metres or metres > C.Reach.park then return NcVehTell(pid, T("too_far")) end
+        local veh, id = parkCandidate(pid, point, org)
+        if not veh then return NcVehTell(pid, T("park_none")) end
+        if parking[veh.plate] then return end
+        parking[veh.plate] = true
+        local car = emptyVehicle(id)
+        local ok, text
+        if not car or V.out[veh.plate] ~= id then
+            ok, text = false, T("park_none")
+        else
+            ok, text = V.store(pid, veh, id, car)
+        end
+        parking[veh.plate] = nil
+        NcVehTell(pid, text)
+        if ok then print(("[nc_vehicles] %s parked at %s by player %d"):format(veh.plate, point.id, pid)) end
+    end)
+end)

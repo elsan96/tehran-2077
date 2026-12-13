@@ -20,6 +20,10 @@ local function pointsFor(pid)
         if p.kind == "dealer" or p.kind == "garage" or (p.kind == "orggarage" and mine[p.ref]) then
             list[#list + 1] = { id = id, kind = p.kind, x = p.pos.x, y = p.pos.y, z = p.pos.z }
         end
+        -- نقطه‌ی پارک (E) روی جای خروج گاراژ سازمان، فقط برای اعضا
+        if p.kind == "orggarage" and mine[p.ref] and p.spawn then
+            list[#list + 1] = { id = "park_" .. id, kind = "park", point = id, x = p.spawn.x, y = p.spawn.y, z = p.spawn.z }
+        end
     end
     return list
 end
@@ -199,6 +203,7 @@ local function setSpawn(source, id)
     local ok, err = S.setSpawn(id, pos.x, pos.y, pos.z, heading)
     if not ok then return NcVehTell(source, T("store_error", err)) end
     p.spawn = { x = pos.x, y = pos.y, z = pos.z, yaw = heading }
+    pushPoints(-1)
     NcVehTell(source, T("admin_spawn_set", id, pos.x, pos.y, pos.z, heading))
 end
 

@@ -56,3 +56,6 @@ exports.nc_orgs:hasRank(playerId, orgId, min)  -- boolean
 
 ## جدول‌ها
 `nc_orgs` (سازمان‌ها، ستون‌های بیس برای بسته‌ی B) و `nc_org_members` (کلید: identifier + kind). `install.sql` همان چیزی است که ریسورس خودش می‌سازد.
+
+## آیکون روی نقشه (0.3.0)
+هر بیزینسی که بیسش با `orgadmin setbase <id>` ساخته شود، برای همه‌ی بازیکن‌ها یک آیکون روی نقشه‌ی خود بازی می‌گیرد (عنوان = اسم بیزینس). آیکون پیش‌فرض `default` است؛ در `client/config.lua` → `MapPin.sprite` عوض می‌شود. گنگ‌ها پیش‌فرض آیکون ندارند (`server/config.lua` → `MapPinKinds`). `clearbase` و `delete` آیکون را برمی‌دارند. دسترسی جدید: `ui.vanilla.map`.
