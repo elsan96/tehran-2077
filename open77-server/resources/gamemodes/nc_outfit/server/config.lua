@@ -1,17 +1,20 @@
 -- nc_outfit settings (server only)
 OutfitConfig = {
-    -- default outfit; game records checked with open77_data (unisex)
-    -- slot names match Open77.clothing.set
+    -- لباس پیش‌فرض اولین ورود: یک تی‌شرت ساده (ترجیحاً سفید) و یک شلوار ساده، بدون کفش و کاپشن.
+    -- برای مرد و زن یکی است (رکوردهای unisex، با open77_data چک شوند). نام اسلات‌ها مثل Open77.clothing.set.
     Default = {
         inner_chest = "Items.TShirt_01_basic_01",
-        outer_chest = "Items.Jacket_01_basic_01",
         legs        = "Items.Pants_01_basic_01",
-        feet        = "Items.CasualShoes_01_basic_01",
     },
 
     -- a full-body outfit in this slot counts as dressed: nothing is added
     OutfitSlot = "outfit",
 
-    -- each player may ask for a check at most this many times per window
-    RateLimit = { max = 4, window = 60 },
+    -- چند ثانیه بعد از ورود به شهر لباس پوشانده شود (تا بدن و equipment آماده باشند)
+    DelaySeconds = 8,
+    -- اگر snapshot یا set رد شد، چند بار و با چه فاصله‌ای دوباره امتحان شود
+    Retry = { count = 3, delaySeconds = 10 },
+
+    -- فقط بار اول هر هویت: بعد از موفقیت این کلید در Open77.kvp ثبت می‌شود
+    KvpPrefix = "given:",
 }

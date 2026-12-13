@@ -1,12 +1,10 @@
 # nc_outfit
 
-After the character creator closes, puts a default outfit on the character's **empty** slots (t-shirt, jacket, pants, shoes). Clothes a player chose themselves aren't replaced. Underwear isn't touched.
+اولین باری که یک کاراکتر وارد شهر می‌شود، روی اسلات‌های **خالی** یک تی‌شرت ساده و یک شلوار ساده می‌پوشاند (برای مرد و زن، بدون کفش). لباسی که بازیکن خودش پوشیده عوض نمی‌شود. لباس زیر دست نمی‌خورد.
 
-- Install: add `"nc_outfit"` to `resources.load` after `open77_creator`, then restart.
-- Settings: `server/config.lua`: `Default` (slot → record), `OutfitSlot`, `RateLimit`.
-- How it works:
-  1. The client sends `nc_outfit:check` when the creator closes (`open77_creator:visibility(false)`, 3 seconds later), or once 45 seconds after joining if the creator never opened.
-  2. The server reads the real worn set with `Open77.clothing.requestSnapshot` (via the `open77_equipment` relay).
-  3. Only empty slots are filled, with `Open77.clothing.set`. If a full outfit (`outfit`) is on, nothing changes.
-- Security: the client only asks for a "check"; the clothes and slots are decided by the server. Rate limited (4 per minute).
-- Expected log: `[nc_outfit] player N: default outfit applied to K empty slot(s)`
+- **نصب:** `"nc_outfit"` در `resources.load` (بعد از `open77_appearance` و `open77_equipment`)، بعد ری‌استارت.
+- **تنظیمات:** `server/config.lua`: `Default` (اسلات → رکورد)، `DelaySeconds`، `Retry`، `KvpPrefix`.
+- **روش کار:** `onPlayerReady` → چند ثانیه صبر → `Open77.clothing.requestSnapshot` → اسلات‌های خالی با `Open77.clothing.set` پر می‌شوند → هویت بازیکن (`Open77.players.identifier`) در `Open77.kvp` علامت می‌خورد تا دفعه‌های بعد کاری نکند.
+- **امنیت:** فقط سرور. کلاینت هیچ event ای نمی‌فرستد.
+- **برای دادن دوباره به یک نفر:** کلید `given:<identifier>` را از kvp این ریسورس پاک کن.
+- **لاگ مورد انتظار:** `[nc_outfit] player N: default outfit applied to K empty slot(s)`
