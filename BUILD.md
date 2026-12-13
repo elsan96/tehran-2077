@@ -137,6 +137,12 @@
 - 14:03 UTC: `acl.jsonc` gives user 8c5a952d ("E", the owner's current account) role owner with `command.*` + `command.rpadmin` (backup `acl.jsonc.bak-20261213-140254`). No ACL reload command; restarted with 0 players (`ACL loaded (3 principal(s))`).
 - 14:06 UTC: installed `rp_identity` 1.0.1 (repo version, replacing an interim in-place Persian patch), `nc_register` 0.1.0 (after `rp_identity` in `resources.load`), `nc_outfit` 0.2.0 (server only, white tee + plain pants on first entry, once per identity via kvp; `Items.TShirt_01_basic_01`, `Items.Pants_01_basic_01`, colour not confirmed, catalogue flags=7 = both bodies). Backups `/opt/open77/backups/20261213-phase2b/`. `--check-config` valid; `open77_validate` not run (no devkit/Node on the server or PC). Restarted with 0 players: all three `started`, no ERR/WRN from them (only the known `open77_transactions` SQL 1062). **Not tested in game yet.**
 
+### 2026-12-13: Money caps raised (owner request)
+- `/setmoney 2 10000000` was reverted: `write-behind ... refused by the coordinator: mint_cap_exceeded` (`mint1 rp_economy sys:* money 2000000` per hour).
+- Raised to 1e12 (= `rp_economy` `maxBalance`): `startup.commands` mint1, `rp_admin` `MaxMoney`, `rp_economy` mint budgets `rp_admin` and `internal.admin`. Backups `/opt/open77/backups/20261213-money/`. Applied by the 22:10 UTC restart (another task): log `Mint rules 1 = rp_economy sys:* money 1000000000000`, `tunables.json` updated, no new ERR.
+- Note: the HUD shows the game's own eddies, not the rp_economy wallet; `/money` shows the RP balance.
+- `nc_outfit` 0.2.1 (body refresh, 20 s delay) is in the repo but **not installed yet** (still 0.2.0 on the server).
+
 ## Mods and packages
 | Package | Size | License | Status |
 |---|---|---|---|
