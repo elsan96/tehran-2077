@@ -15,7 +15,7 @@ RpAdminConfig = {
 
     -- Limits.
     MaxGrade = 3,               -- rp_jobs grades 0..3
-    MaxMoney = 1000000000,      -- 1e9 eddies: the cap of /setmoney and /setbank
+    MaxMoney = 1000000000000,   -- 1e12 eddies: the cap of /setmoney and /setbank (TEHRAN 2077: owner wants no practical limit)
     WarnMaxBytes = 200,         -- /warn text
     ReportMaxBytes = 300,       -- /report text
     AnswerMaxBytes = 300,       -- /tickets fermer answer

@@ -56,7 +56,7 @@ EconomyConfig.asyncWaitSeconds = 20
 EconomyConfig.mint = {
     windowSeconds = 3600,
     callers = {
-        rp_admin = 100000000,      -- setmoney / setbank (admin tools)
+        rp_admin = 1000000000000,  -- setmoney / setbank (admin tools); TEHRAN 2077: 1e12, owner wants no practical limit
         rp_bar = 10000,            -- transfers; refunds after burns
         rp_crime = 50000,          -- fence payouts
         rp_delamain = 10000,       -- transfers; refunds
@@ -84,7 +84,7 @@ EconomyConfig.mint = {
     internal = {
         start = 50000,             -- 500 per new subject
         payday = 100000,           -- 200 every 10 min per ready player
-        admin = 100000000,         -- /givemoney
+        admin = 1000000000000,     -- /givemoney; TEHRAN 2077: 1e12
     },
 }
 
