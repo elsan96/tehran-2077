@@ -30,6 +30,7 @@ NcBlipsConfig = {
         vendor      = { sprite = "vendor",      range = 0 },
         tech        = { sprite = "tech",        range = 0 },
         apartment   = { sprite = "apartment",   range = 0 },
+        music       = { sprite = "bar",         range = 0 },  -- بازی آیکون موسیقی ندارد؛ نزدیک‌ترین: بار
     },
 
     -- مکان‌ها. label اسم خاص مکان است (در هر زبان همان). عنوان نوع و توضیح از locales می‌آید.
@@ -48,6 +49,10 @@ NcBlipsConfig = {
         { id = "cardealer_1",   type = "cardealer",   label = "Overdrive Motors",  x = 0.0, y = 0.0, z = 0.0 },
         { id = "garage_1",      type = "garage",      label = "Central Garage",    x = 0.0, y = 0.0, z = 0.0 },
         { id = "office_ncpd_1", type = "office",      label = "NCPD Precinct",     x = 0.0, y = 0.0, z = 0.0 },
+        -- مکان‌های شاخص (فقط آیکون، بیزینس نیستند؛ مختصات از مالک 2026-12-13)
+        { id = "embers",        type = "bar",         label = "Embers",            x = -1795.816, y = -526.988, z = 74.241 },
+        { id = "afterlife",     type = "bar",         label = "Afterlife",         x = -1455.068, y = 1010.975, z = 17.824 },
+        { id = "guitar_room",   type = "music",       label = "Guitar room",       x = -1843.676, y = -575.336, z = 7.754 },
         -- نمونه برای فست‌تراول یا هر مکان دیگر:
         -- { id = "ft_kabuki", type = "fast_travel", label = "Kabuki Market", x = 0.0, y = 0.0, z = 0.0 },
     },

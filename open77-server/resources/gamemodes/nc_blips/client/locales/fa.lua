@@ -17,4 +17,5 @@ NcBlipsLocales.fa = {
     vendor      = "فروشنده.",
     tech        = "فروشگاه فناوری.",
     apartment   = "آپارتمان.",
+    music       = "اتاق موسیقی.",
 }

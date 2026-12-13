@@ -17,4 +17,5 @@ NcBlipsLocales.en = {
     vendor      = "Vendor.",
     tech        = "Tech shop.",
     apartment   = "Apartment.",
+    music       = "Music room.",
 }

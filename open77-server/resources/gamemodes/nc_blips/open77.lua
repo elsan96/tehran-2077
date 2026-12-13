@@ -1,6 +1,6 @@
 -- nc_blips: مکان‌های سرور را با آیکون‌های خود بازی (Open77.blips) روی نقشه و مینی‌مپ نشان می‌دهد.
 resource "nc_blips"
-version "0.1.0"
+version "0.1.1"
 auto_start true
 
 -- فقط کلاینت. تنها دسترسی لازم:
