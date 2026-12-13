@@ -5,6 +5,7 @@
 local RESOURCE = GetCurrentResourceName()
 local pending = {}   -- requestId -> playerId (snapshot requests we are waiting on)
 local busy = {}      -- playerId -> true while one attempt is running
+local applied = {}   -- set requestId -> { playerId, items } (waiting for the set to finish)
 
 local function log(text) print(("[%s] %s"):format(RESOURCE, text)) end
 
@@ -60,7 +61,35 @@ AddEventHandler("onPlayerReady", function(rawId)
     if playerId and playerId >= 1 then schedule(playerId) end
 end)
 
+-- مثل اتاق پرو: لباس موقت با همان تکه‌ها و بعد برداشتن آن، تا بدن دوباره با لباس ساخته شود.
+local function refresh(playerId, items)
+    local R = OutfitConfig.Refresh
+    if not R.enabled then return end
+    local outfit = {}
+    for slot, record in pairs(items) do
+        local name = R.slots[slot]
+        if name then outfit[name] = record end
+    end
+    if next(outfit) == nil then return end
+    CreateThread(function()
+        Wait(R.afterSeconds * 1000)
+        if not Open77.players.name(playerId) then return end
+        local ok, set, why = pcall(function() return exports.open77_appearance:setTemporaryOutfit(playerId, outfit) end)
+        if not ok or not set then
+            return log(("player %d: refresh refused: %s"):format(playerId, tostring(ok and why or set)))
+        end
+        Wait(R.holdSeconds * 1000)
+        pcall(function() return exports.open77_appearance:clearTemporaryOutfit(playerId) end)
+        log(("player %d: body refreshed with the default outfit"):format(playerId))
+    end)
+end
+
 AddEventHandler("open77:clothing:completed", function(playerId, requestId, operation, accepted, reason, result)
+    local done = applied[requestId]
+    if done then
+        applied[requestId] = nil
+        if accepted then refresh(done.playerId, done.items) end
+    end
     local owner = pending[requestId]
     if not owner then
         if operation ~= "snapshot" and operation ~= "all" and accepted == false then
@@ -104,6 +133,7 @@ AddEventHandler("open77:clothing:completed", function(playerId, requestId, opera
     local setId, why = Open77.clothing.set(owner, missing)
     if setId then
         markGiven(owner)
+        applied[setId] = { playerId = owner, items = missing }
         log(("player %d: default outfit applied to %d empty slot(s)"):format(owner, count))
     else
         log(("player %d: set refused: %s"):format(owner, tostring(why)))

@@ -15,6 +15,15 @@ OutfitConfig = {
     -- اگر snapshot یا set رد شد، چند بار و با چه فاصله‌ای دوباره امتحان شود
     Retry = { count = 3, delaySeconds = 10 },
 
+    -- بعد از پوشاندن، بدن یک بار «تازه» می‌شود (مثل اتاق پرو) تا لباس درست روی بدن بنشیند:
+    -- یک لباس موقت با همین تکه‌ها گذاشته و بعد برداشته می‌شود. نام اسلات‌ها مثل setTemporaryOutfit.
+    Refresh = {
+        enabled = true,
+        afterSeconds = 3,
+        holdSeconds = 2,
+        slots = { inner_chest = "InnerChest", legs = "Legs", outer_chest = "OuterChest", feet = "Feet" },
+    },
+
     -- فقط بار اول هر هویت: بعد از موفقیت این کلید در Open77.kvp ثبت می‌شود
     KvpPrefix = "given:",
 }
